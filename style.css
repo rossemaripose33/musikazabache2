@@ -1,0 +1,18 @@
+@font-face {
+  font-family: "SexPistols"; 
+
+  src: url("fonts/Sex_Pistols.ttf") format("truetype");
+}
+
+body {
+  font-family: "SexPistols", sans-serif;
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding: 50px;
+}
+
+h1 {
+  font-size: 3em;
+  color: #ff0055;
+}

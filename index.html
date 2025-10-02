@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>possers</title>
+  <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <style>
+      body {
+        background: #121212;
+        color: #fff;
+        text-align: center;
+        padding: 20px
+      }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #b91d1d; /* Verde Spotify */
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin: 10px 0;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 8px;
+      background: #1e1e1e;
+      transition: 0.3s;
+    }
+
+    li:hover {
+      background: #333;
+    }
+
+    .controls {
+      margin-top: 20px;
+    }
+
+    button {
+      background: #b91d1d;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 20px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #17a44d;
+    }
+  </style>
+</head>
+<body>
+  <h1> Kanciones Favoritas</h1>
+  <p>oa - p. azabache</p>
+
+  <ul id="playlist">
+    <li data-src="musica/jeff1.mp3"> lover, you should've come over</li>
+    <li data-src="musica/jeff2.mp3">Canción 2</li>
+    <li data-src="musica/jeff3.mp3">Canción 3</li>
+  </ul>
+  <audio id="player" controls></audio>
+
+  <div class="controls">
+    <button id="playBtn">▶️ Play</button>
+    <button id="pauseBtn">⏸️ Pause</button>
+  </div>
+
+  <script>
+    const player = document.getElementById("player");
+    const playlist = document.getElementById("playlist");
+    const playBtn = document.getElementById("playBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+
+    // Escoger canción de la lista
+    playlist.addEventListener("click", (e) => {
+      if (e.target.tagName === "LI") {
+        player.src = e.target.getAttribute("data-src");
+        player.play();
+      }
+    });
+
+    playBtn.addEventListener("click", () => player.play());
+    pauseBtn.addEventListener("click", () => player.pause());
+  </script>
+</body>
+</html>
